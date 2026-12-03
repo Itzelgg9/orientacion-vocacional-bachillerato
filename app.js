@@ -55,7 +55,7 @@ function mostrar() {
   $('resultado').innerHTML = `
     <h2>Tu perfil de afinidad</h2>
     <div class="tarjeta destacado">${mayores.map(a => `<p>Área ${a.area}: ${areas[a.area - 1]}</p>`).join('')}<small>${r.lectura}</small></div>
-    ${r.areas.map(a => `<div class="tarjeta"><h3>Área ${a.area}: ${areas[a.area - 1]}</h3>
+    ${[...r.areas].sort((x, y) => y.afinidad - x.afinidad).map(a => `<div class="tarjeta"><h3>Área ${a.area}: ${areas[a.area - 1]}</h3>
       <div class="medida"><span style="width:${a.afinidad}%"></span></div>
       <p><b>Afinidad ${a.afinidad}</b> · Interés ${n(a.interes)} · Habilidad ${n(a.habilidad)} · ${a.comparacion}</p>
       <p><small>Para explorar: ${actividades[a.area - 1]}</small></p></div>`).join('')}
