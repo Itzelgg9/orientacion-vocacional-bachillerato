@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orientación para elegir bachillerato | CONAMAT Hidalgo – San Cosme</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><img src="logo-conamat-blanco.png" alt="CONAMAT"><span>Orientación vocacional · Medio superior</span></header>
+
+<section id="inicio" class="hero">
+  <h1>Explora tus intereses <em>y habilidades.</em></h1>
+  <p>Cuestionario de CONAMAT para elegir bachillerato.</p>
+  <p class="datos"><span>100 preguntas</span><span>Resultados al terminar</span><span>Tus respuestas no se envían ni se guardan en ningún servidor</span></p>
+  <button id="empezar">Comenzar</button>
+</section>
+
+<main>
+  <form id="test" hidden>
+    <div class="avance"><progress id="barra" max="100" value="0"></progress><span id="cuenta"></span></div>
+    <p class="tarjeta">No hay respuestas correctas ni incorrectas. Piensa en lo que tú disfrutas y puedes hacer hoy, no en lo que otros esperan de ti.</p>
+    <div id="lista"></div>
+    <div class="botones">
+      <button type="button" class="sec" id="atras">Anterior</button>
+      <button type="submit" id="sigue">Siguiente</button>
+    </div>
+    <p id="error" role="alert"></p>
+  </form>
+  <section id="resultado" hidden></section>
+</main>
+
+<footer id="aviso"></footer>
+<script src="datos.js"></script>
+<script src="calculo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
