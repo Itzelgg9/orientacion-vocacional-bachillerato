@@ -22,7 +22,6 @@ function pintarPagina() {
   avance();
   scrollTo(0, 0);
 }
-
 function avance() {
   const n = respuestas.filter(Boolean).length;
   $('barra').value = n;
@@ -61,7 +60,38 @@ function mostrar() {
       <p><small>Para explorar: ${actividades[a.area - 1]}</small></p></div>`).join('')}
     <p><small>Índices de 0 a 100: resumen de tus respuestas, no porcentaje de éxito ni probabilidad de ingreso.</small></p>
     <div class="tarjeta"><h3>Qué hacer con tu resultado</h3>${consejos.map(c => `<p>${c.replace(/^\d+\.\s*/, '')}</p>`).join('')}</div>
-    <div class="botones"><a class="boton" href="directorio.html" target="_blank">Ver bachilleratos y carreras técnicas</a>
+    <div class="tarjeta"><h3>Planteles cerca de ti</h3>
+      <p>Elige dónde vives para ver las opciones más cercanas según tu afinidad. La ubicación no cambia tu puntuación y no se guarda.</p>
+      <div class="ubicacion"><label>Alcaldía o municipio<select id="muni"><option value="">Selecciona…</option>${Object.keys(LUGARES.colonias).map(m => `<option>${m}</option>`).join('')}</select></label>
+      <label>Colonia<select id="colonia" disabled><option value="">Selecciona…</option></select></label></div>
+      <p><small>Si no aparece tu colonia, elige una cercana.</small></p></div>
+    <div id="planteles" aria-live="polite"></div>
+    <div class="botones"><a class="boton" href="directorio.html" target="_blank">Ver el directorio completo</a>
     <button class="sec" onclick="print()">Imprimir o guardar PDF</button></div>`;
+  const areasMax = mayores.map(a => a.area);
+  $('muni').onchange = () => {
+    const lista = LUGARES.colonias[$('muni').value] || [];
+    $('colonia').innerHTML = '<option value="">Selecciona…</option>' + lista.map(c => `<option>${c}</option>`).join('');
+    $('colonia').disabled = !lista.length;
+    $('planteles').innerHTML = '';
+  };
+  $('colonia').onchange = () => pintarPlanteles($('colonia').value, areasMax);
   scrollTo(0, 0);
+}
+const GRUPOS = [
+  ['UNAM', 'Bachillerato general. Requiere examen de ingreso.'],
+  ['IPN · con carreras afines', 'Requiere examen de ingreso; el ingreso no garantiza una especialidad.'],
+  ['Bachillerato técnico afín · sin examen', 'Sin examen según la oferta 2026.'],
+  ['Bachillerato general · sin examen', 'Se ordenan solo por cercanía porque ofrecen formación amplia.'],
+];
+function pintarPlanteles(colonia, areasMax) {
+  if (!colonia) { $('planteles').innerHTML = ''; return; }
+  const origen = LUGARES.cp[(colonia.match(/CP (\d{5})/) || [])[1]];
+  if (!origen) { $('planteles').innerHTML = '<p class="tarjeta">No hay coordenadas para esa colonia. Elige una cercana.</p>'; return; }
+  $('planteles').innerHTML = cercanos(LUGARES.planteles, origen, areasMax).map((lista, g) => `
+    <div class="tarjeta"><h3>${GRUPOS[g][0]}</h3><p><small>${GRUPOS[g][1]}</small></p>
+    ${lista.slice(0, 3).map(p => `<div class="plantel"><b>${p.nombre}</b> · ${p.km} km<br><small>${p.institucion} · ${p.colonia ? p.colonia + ', ' : ''}${p.municipio}</small>
+      ${g === 1 || g === 2 ? p.carreras.map(c => `<br><small>Área ${c.area}: ${c.texto}</small>`).join('') : ''}
+      <br><a href="${p.mapa}" target="_blank" rel="noopener">Ver mapa</a> · <a href="${p.fuente}" target="_blank" rel="noopener">Fuente 2026</a></div>`).join('') || '<p>No hay planteles afines con ubicación utilizable.</p>'}</div>`).join('')
+    + '<p><small>Distancia estimada en línea recta entre zonas postales, no es el trayecto real. Verifica oferta y requisitos; sin examen no garantiza lugar.</small></p>';
 }

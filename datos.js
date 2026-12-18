@@ -101,7 +101,7 @@ const DATOS = {
    "d": "I"
   },
   {
-   "t": "¿Qué tanto te interesa descubrir por qué se mueven los objetos?",
+   "t": "¿Qué tanto te interesa conocer las leyes del movimiento?",
    "a": 1,
    "d": "I"
   },
